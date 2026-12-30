@@ -6,7 +6,7 @@ strategy by measurement, not by taste.
     uv run python -m evals.bakeoff.run            # all detectors; model calls cached in .runtime/bakeoff/
     uv run python -m evals.bakeoff.run --skip claude,river_tuned
 
-Output: `/Users/dqi26/the-wall/.runtime/deid_strategy.json` (`detectors`, `chosen`, `chosen_at`,
+Output: `.runtime/deid_strategy.json` (`detectors`, `chosen`, `chosen_at`,
 `rule`, `metrics` for every candidate). `wall.deid_strategy.load()` returns the chosen list
 (default `["facts", "rules"]` if the file is missing). `wall.deid_strategy.detect(text, practice, matter_id)`
 runs the chosen detectors and returns merged, non-overlapping spans. A detector that fails at

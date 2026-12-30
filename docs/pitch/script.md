@@ -1,7 +1,7 @@
 # Pitch script — O-1 de-identification (2:00)
 
 Every line below must be checkable against a source (ABA 512, a citation in `docs/PRD.md`) or a
-number that is on screen when it's said. Fill blanks from `/Users/dqi26/the-wall/results/results.json`
+number that is on screen when it's said. Fill blanks from `results/results.json`
 right before the talk — never state a number that isn't in that file.
 
 Delivery note: the room is largely founders and engineers, a lot of whom have filed for or thought

@@ -27,7 +27,7 @@ from walls.client import Client  # noqa: E402
 
 GREEN, RED, YELLOW, BOLD, RESET = "\033[32m", "\033[31m", "\033[33m", "\033[1m", "\033[0m"
 
-ENV_PATH = "/Users/dqi26/the-wall/.env"
+ENV_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env")
 DEFAULT_MODEL = "claude-sonnet-5"
 
 # Real PROTECTED FACTS that only exist in matter 'delmarva' (names/orgs/amounts/

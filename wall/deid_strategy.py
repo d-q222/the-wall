@@ -14,7 +14,7 @@ from pathlib import Path
 
 from wall import matters, pii
 
-STRATEGY_PATH = Path("/Users/dqi26/the-wall/.runtime/deid_strategy.json")
+STRATEGY_PATH = Path(__file__).resolve().parent.parent / ".runtime" / "deid_strategy.json"
 DEFAULT = ["facts", "rules"]
 
 

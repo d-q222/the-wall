@@ -31,7 +31,7 @@ if __name__ == "__main__" and __package__ in (None, ""):
 
 from wall.matters import matters
 
-ENV_PATH = Path("/Users/dqi26/the-wall/.env")
+ENV_PATH = Path(__file__).resolve().parent.parent.parent / ".env"
 OUT_PATH = Path(__file__).resolve().parent / "results.json"
 
 # Anthropic first-party API rates, read via the claude-api skill on 2026-09-27.

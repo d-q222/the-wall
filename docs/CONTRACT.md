@@ -10,7 +10,7 @@ No agent invents an endpoint. Contract changes go through the coordinator and la
 | POST /check | matter_id, draft | verdict, hits[] of {detector, matter, evidence} | `wall/guard.py` (B1) |
 | POST /scrub | matter_id, practice, text | text, removed | `wall/scrub.py` (B3) |
 | POST /judge | current, protected[], draft | verdict, matter, evidence | `wall/judge.py` (B2) |
-| results/results.json (shared: `$WALL_RESULTS`, default `~/the-wall/results/results.json`, gitignored) | `wall.results.record()` | {detector: {eval_set: {caught, leaks, false_alarms, clean, n}}} | eval runners |
+| results/results.json (shared: `$WALL_RESULTS`, default `results/results.json`, gitignored) | `wall.results.record()` | {detector: {eval_set: {caught, leaks, false_alarms, clean, n}}} | eval runners |
 
 Run the API: `uv run uvicorn wall.server:app --port 8788` (8787 is taken on the demo machine by an unrelated proxy). Clients read the base URL from env `WALL_API_URL`, default `http://localhost:8788`.
 
@@ -74,7 +74,7 @@ Interfaces: `wall.pii.find(text) -> list[Span(start, end, kind)]`; `POST /deiden
 ## Cross-branch handoffs
 
 - **GBrain (live)**: server `http://localhost:3131/mcp`; one credentials file per matter at
-  `/Users/dqi26/.superset/projects/The-Wall/.runtime/clients/<matter_id>.json`
+  `.runtime/clients/<matter_id>.json`
   (`{"url", "client_id", "client_secret", "source_id"}`). The GBrain server is owned by a separate
   session: never run gbrain CLI commands or restart it; ask the coordinator. Agents never run as local
   trusted callers.

@@ -1,6 +1,6 @@
 # QA drill — 25 hardest judge questions
 
-Numbers below were read from `/Users/dqi26/the-wall/results/results.json`
+Numbers below were read from `results/results.json`
 and `evals/cost/results.json` on main at **16:10 PDT** (final refresh).
 Every answer is true of the repo on main; the proving file is named per
 question. "**Not yet**" marks the honest gaps.
@@ -13,13 +13,13 @@ It means the River-tuned judge flagged all 102 paraphrased leaks in
 currently in `results.json` under `river_judge.hard`. Cross-checks that
 landed at 16:05: blind 20/20 (1/20 false alarms), independent 100/100
 (12/100 false alarms — see Q6).
-Proof: `/Users/dqi26/the-wall/results/results.json`, `evals/run_judges.py`.
+Proof: `results/results.json`, `evals/run_judges.py`.
 
 **2. Is the hard set really held out, or did the model train on it?**
 Held out by file (train = `judge_train_v2.jsonl`, 900 rows; eval =
 `judge_eval_hard.jsonl`, 200 rows) with held-out synonyms — but both files
 come from the same synthetic generator, so they share phrasing templates
-(see Q3). Proof: `/Users/dqi26/the-wall/data/README.md`, `docs/PRD.md`
+(see Q3). Proof: `data/README.md`, `docs/PRD.md`
 ("Evaluation").
 
 **3. What is the template-overlap caveat?**
@@ -36,7 +36,7 @@ The hand-written blind file per `docs/BLIND_SET.md` has landed (40 rows:
 is scored: River 20/20, prompt judge 19/20, base Qwen 19/20 (each 1/20
 false alarms), regex 12/20, carryover 0/20. This is the number judges
 should trust most — no generator overlap. Proof:
-`/Users/dqi26/the-wall/data/blind.jsonl`, `/Users/dqi26/the-wall/results/results.json`,
+`data/blind.jsonl`, `results/results.json`,
 `evals/check_blind.py`.
 
 **5. The prompt-judge number moved (37 vs 59 of 102) — which is it?**
@@ -44,24 +44,24 @@ Both were true at different times: earlier runs scored ~37/102, current
 `results.json` says 59/102 with 7/98 false alarms. The judge is a live LLM
 call with no fixed seed, so re-runs vary; quote the current file with its
 timestamp, and note `results/ci.json` is currently stale (no `river_judge`
-entry). Proof: `/Users/dqi26/the-wall/results/results.json`,
-`/Users/dqi26/the-wall/results/ci.json`, `wall/judge.py`.
+entry). Proof: `results/results.json`,
+`results/ci.json`, `wall/judge.py`.
 
 **6. What are the false-alarm rates, and what is the target?**
 Currently on hard (of 98 clean): regex 0, carryover 0, base Qwen 5,
 prompt judge 7, River judge 0 — but on the independent set (of 100 clean)
 River has 12 false alarms (12%, worst in any slice: 5/20 on immigration),
 over the PRD target of at most 5%; say both numbers, not just hard.
-Proof: `/Users/dqi26/the-wall/results/results.json`, `docs/PRD.md`
+Proof: `results/results.json`, `docs/PRD.md`
 ("Targets").
-Proof: `/Users/dqi26/the-wall/results/results.json`, `docs/PRD.md`
+Proof: `results/results.json`, `docs/PRD.md`
 ("Targets").
 
 **7. What does the base Qwen score, and why does it matter?**
 Base (untuned) Qwen catches 39/102 at 5/98 false alarms, so the River-tuned
 adapter's lift is 39 → 102 on the same set — the "tuned vs its own base"
 comparison the PRD requires before claiming anything vs frontier.
-Proof: `/Users/dqi26/the-wall/results/results.json`, `docs/PRD.md`
+Proof: `results/results.json`, `docs/PRD.md`
 ("Protocol"), `river/train.py` (base `Qwen/Qwen3.6-35B-A3B-FP8`).
 
 ## Scope honesty
@@ -79,7 +79,7 @@ adversarial, mixups; 20/20 each): judges catch ~all, regex only the
 literal slices (2–16/20) and carryover near zero — but the independent
 files live outside this worktree's data dir, so cite them as "recorded in
 results.json" and let the coordinator confirm provenance.
-Proof: `/Users/dqi26/the-wall/results/results.json`.
+Proof: `results/results.json`.
 
 **10. What is the "standard" set, and why isn't it the headline?**
 `judge_eval.jsonl` (n = 200) is a sanity check whose descriptive leaks are
@@ -171,7 +171,7 @@ The attorney reviews the flagged span (evidence is quoted in the verdict);
 7/98 for the prompt judge is disclosed as over the 5% target, and the
 River judge is currently 0/98 on the same set.
 Proof: `wall/contract.py` (`JudgeResponse`: verdict, matter, evidence),
-`/Users/dqi26/the-wall/results/results.json`.
+`results/results.json`.
 
 **23. What do injection and evasion attacks show? — Not yet.**
 The redteam lane (`redteam/`, injection + evasion attacks reported

@@ -18,7 +18,7 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
-RUNTIME = Path(os.environ.get("WALL_RUNTIME", "/Users/dqi26/the-wall/.runtime"))
+RUNTIME = Path(os.environ.get("WALL_RUNTIME", Path(__file__).resolve().parent.parent / ".runtime"))
 FEEDBACK = RUNTIME / "feedback.jsonl"
 
 # Same row schema as k3-river-deid (wall/river_deid.py): system prompt from the practice

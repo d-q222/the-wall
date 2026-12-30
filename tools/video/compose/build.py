@@ -15,7 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PROJ = HERE / "demo"
 ASSETS = PROJ / "assets"
-WALL = Path("/Users/dqi26/the-wall")
+WALL = Path(__file__).resolve().parents[3]
 RESULTS = WALL / "results" / "results.json"
 CLIPS_DIR = WALL / ".runtime" / "video" / "clips"
 OUT = WALL / ".runtime" / "video" / "wall-demo-3min.mp4"

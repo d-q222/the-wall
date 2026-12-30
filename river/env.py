@@ -3,7 +3,7 @@
 import os
 from pathlib import Path
 
-DEFAULT_ENV_PATH = Path("/Users/dqi26/the-wall/.env")
+DEFAULT_ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
 
 
 def load_dotenv(path: Path = DEFAULT_ENV_PATH) -> None:

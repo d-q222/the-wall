@@ -27,7 +27,7 @@ from wall.contract import EvalResult
 from wall.results import record
 
 LANES = ["i1-mixups", "i2-formats", "i3-paraphrase", "i4-adversarial", "i5-immigration"]
-WORKTREES = Path("/Users/dqi26/the-wall-wt")
+WORKTREES = Path(__file__).resolve().parent.parent.parent.parent / "the-wall-wt"  # sibling worktrees
 RIVER_STATES = [WORKTREES / "h2-river-live/.runtime/river/state.json", WORKTREES / "b2-river/.runtime/river/state.json"]
 OUT = Path(".runtime/indep/verdicts.json")
 DETECTORS = ["regex", "carryover", "prompt", "base", "river"]

@@ -18,7 +18,7 @@ import urllib.request
 from pathlib import Path
 
 API = os.environ.get("WALL_API_URL", "http://localhost:8788").rstrip("/")
-ROOT = Path(os.environ.get("WALL_ROOT", "/Users/dqi26/the-wall"))  # the repo the API serves from
+ROOT = Path(os.environ.get("WALL_ROOT", Path(__file__).resolve().parent.parent))  # the repo the API serves from
 CACHE_DIR = ROOT / ".runtime" / "demo_cache"
 FIXTURES = ROOT / "fixtures" / "matters"
 

@@ -19,9 +19,9 @@ final `WALL HOLDS` / `WALL FAILED` banner; exits non-zero on any FAIL.
 | 3 | `search "Delmarva"`, `source_id: "__all__"` | 0 hits (clamped to chen's grant) |
 | 4 | `get_page "session-demand-letter"`, `source_id: "delmarva"` | `permission_denied` |
 
-## Runtime state (absolute paths, gitignored, shared by every worktree)
+## Runtime state (gitignored; `WALL_RUNTIME` overrides the location for the shell scripts)
 
-Under `/Users/dqi26/.superset/projects/The-Wall/.runtime/`:
+Under `.runtime/`:
 
 | Path | What |
 |---|---|

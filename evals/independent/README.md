@@ -2,7 +2,7 @@
 
 Five lanes (i1–i5) each hand-wrote a 40-row set (20 LEAK / 20 CLEAN) in the flat
 `{current, protected[], draft, label}` format. None of the writers saw the training
-generator or `/Users/dqi26/the-wall/data/`. Each set lives on its lane's branch as
+generator or `data/`. Each set lives on its lane's branch as
 `evals/independent/<name>.jsonl`, with `<name>.md` describing each row's trick.
 
     uv run python -m evals.independent.run                      # all detectors, every set that has landed

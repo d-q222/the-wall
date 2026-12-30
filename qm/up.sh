@@ -4,8 +4,9 @@
 # ever needing the email-link sign-in broker. See qm/README.md.
 set -euo pipefail
 
-QM_DIR="/Users/dqi26/the-wall/.runtime/qm"
-STATE_DIR="/Users/dqi26/the-wall/.runtime/qm-state"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+QM_DIR="$ROOT/.runtime/qm"
+STATE_DIR="$ROOT/.runtime/qm-state"
 LOG="$STATE_DIR/up.log"
 ADMIN_PRINCIPAL="qm-admin"
 CAPABILITY_SECRET="55fde2eb25cdd3c1a0dac5a1c0fb96e18e1eb7094cbd071f70d6efcb5f4756a3"

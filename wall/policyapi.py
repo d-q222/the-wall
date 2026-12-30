@@ -3,7 +3,7 @@
 Owned by g2-policy. Served at GET/POST /demo/api/policy.
 
 get() returns fixtures/policy.json merged with the firm's override file
-(/Users/dqi26/the-wall/.runtime/policy_override.json); an override entry
+(.runtime/policy_override.json); an override entry
 replaces that whole practice area. save(policy) validates the shape
 {practice: {may_compound: [...], never_compounds: [...]}} and writes the
 override file. Fixtures are never edited.
@@ -14,7 +14,7 @@ from copy import deepcopy
 from pathlib import Path
 
 FIXTURES_PATH = Path(__file__).resolve().parent.parent / "fixtures" / "policy.json"
-OVERRIDE_PATH = Path("/Users/dqi26/the-wall/.runtime/policy_override.json")
+OVERRIDE_PATH = Path(__file__).resolve().parent.parent / ".runtime" / "policy_override.json"
 
 REQUIRED_LISTS = ("may_compound", "never_compounds")
 
