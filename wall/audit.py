@@ -4,7 +4,7 @@ Interface: record(event: dict) -> None; recent(limit: int = 100) -> list[dict];
 backfill() -> int.
 
 record() appends one JSON line (timestamp, kind, matter, summary, counts) to
-/Users/dqi26/the-wall/.runtime/audit.jsonl under an exclusive lock and NEVER
+.runtime/audit.jsonl under an exclusive lock and NEVER
 raises into the caller's request path. recent() returns newest first.
 backfill() seeds initial events from existing evidence
 (.runtime/demo_cache/*.json and results/results.json); it is a no-op once the
@@ -17,9 +17,10 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-AUDIT_FILE = Path(os.environ.get("WALL_AUDIT", "/Users/dqi26/the-wall/.runtime/audit.jsonl"))
-RUNTIME_DIR = Path(os.environ.get("WALL_RUNTIME", "/Users/dqi26/the-wall/.runtime"))
-RESULTS_FILE = Path(os.environ.get("WALL_RESULTS", "/Users/dqi26/the-wall/results/results.json"))
+_ROOT = Path(__file__).resolve().parent.parent
+AUDIT_FILE = Path(os.environ.get("WALL_AUDIT", _ROOT / ".runtime" / "audit.jsonl"))
+RUNTIME_DIR = Path(os.environ.get("WALL_RUNTIME", _ROOT / ".runtime"))
+RESULTS_FILE = Path(os.environ.get("WALL_RESULTS", _ROOT / "results" / "results.json"))
 
 # Timeline kinds: de-identify runs, wall attacks with verdicts, procedures
 # scrubbed and promoted, evals recorded.

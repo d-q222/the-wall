@@ -12,7 +12,7 @@ from pathlib import Path
 
 from river_client.renderers import TrainOnWhat, get_renderer
 
-DEFAULT_SRC = Path("/Users/dqi26/the-wall/data/judge_train_v2.jsonl")
+DEFAULT_SRC = Path(__file__).resolve().parent.parent / "data" / "judge_train_v2.jsonl"
 DEFAULT_OUT = Path(".runtime/river/train_rendered.jsonl")
 BASE_MODEL = "Qwen/Qwen3.6-35B-A3B-FP8"
 

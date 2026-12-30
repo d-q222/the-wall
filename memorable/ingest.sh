@@ -2,14 +2,14 @@
 # FR-10: pipe the scrubbed Delmarva procedure trace into `memorable ingest -`.
 # Uses the real hosted service if `memorable` is logged in; otherwise starts
 # the local extraction stub documented at
-# /Users/dqi26/the-wall/.runtime/setup/memorable.md and uses that instead.
+# .runtime/setup/memorable.md and uses that instead.
 # Always prints which mode was used.
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 TRACE="memorable/trace_scrubbed.json"
-STUB_SCRIPT="/Users/dqi26/the-wall/.runtime/setup/memorable_extraction_stub.mjs"
+STUB_SCRIPT="$(pwd)/.runtime/setup/memorable_extraction_stub.mjs"
 
 export MEMORABLE_HOME="$(pwd)/.runtime/memorable-home"
 mkdir -p "$MEMORABLE_HOME"

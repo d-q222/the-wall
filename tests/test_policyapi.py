@@ -1,6 +1,6 @@
 """Tests for wall.policyapi (owned by g2-policy).
 
-The real override path (/Users/dqi26/the-wall/.runtime/...) is never touched;
+The real override path (.runtime/...) is never touched;
 every test monkeypatches wall.policyapi.OVERRIDE_PATH into tmp_path.
 """
 

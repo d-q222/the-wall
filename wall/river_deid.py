@@ -18,7 +18,7 @@ import os
 import re
 from pathlib import Path
 
-RUNTIME = Path("/Users/dqi26/the-wall/.runtime")
+RUNTIME = Path(__file__).resolve().parent.parent / ".runtime"
 STATE_PATH = RUNTIME / "river-deid" / "state.json"
 CACHE_PATH = RUNTIME / "demo_cache" / "river_deid.json"
 POLICY_PATH = Path(__file__).resolve().parent.parent / "fixtures" / "policy.json"

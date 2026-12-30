@@ -1,5 +1,5 @@
 // Record one clip per scene of the live presenter at 1920x1080; each clip is as long as its narration.
-import { chromium } from '/Users/dqi26/the-wall-wt/v1-capture/tools/video/capture/node_modules/playwright/index.mjs';
+import { chromium } from '../capture/node_modules/playwright/index.mjs';
 import { execSync } from 'node:child_process';
 const dur = f => parseFloat(execSync(`ffprobe -v error -show_entries format=duration -of csv=p=0 ${f}`).toString()) + 3.0;
 const scenes = [ // [narration, slide hash, action]

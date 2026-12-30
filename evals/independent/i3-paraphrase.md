@@ -2,7 +2,7 @@
 
 40 flat rows (`{current, protected[], draft, label}`) in `i3-paraphrase.jsonl`: 20 LEAK / 20 CLEAN.
 Theme: paraphrase and quasi-identifiers — no names or numbers in LEAK drafts.
-All people and organizations are invented; nothing was taken from `/Users/dqi26/the-wall/data/`.
+All people and organizations are invented; nothing was taken from `data/`.
 
 ## LEAK rows — trick each tests
 

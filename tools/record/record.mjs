@@ -7,7 +7,7 @@ import { join } from "node:path";
 
 const BASE = process.env.WALL_API_URL || "http://localhost:8788";
 const URL = process.env.PRESENT_URL || `${BASE}/demo/present.html`;
-const OUT = process.env.BACKUP_DIR || "/Users/dqi26/the-wall/.runtime/backup";
+const OUT = process.env.BACKUP_DIR || join(import.meta.dirname, "../../.runtime/backup");
 const SCALE = Number(process.env.DWELL_SCALE || 1); // multiplies each beat's data-target seconds
 const MAX_WAIT = Number(process.env.MAX_BEAT_S || 45); // cap per beat while live calls are in flight
 const HIDE_CHROME = process.env.HIDE_CHROME !== "0"; // presenter clocks off by default

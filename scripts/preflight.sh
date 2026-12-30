@@ -6,9 +6,9 @@ set -uo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
-ENV_FILE="/Users/dqi26/the-wall/.env"
-DATA_DIR="/Users/dqi26/the-wall/data"
-RESULTS_FILE="${WALL_RESULTS:-$HOME/the-wall/results/results.json}"
+ENV_FILE="$REPO_ROOT/.env"
+DATA_DIR="$REPO_ROOT/data"
+RESULTS_FILE="${WALL_RESULTS:-$REPO_ROOT/results/results.json}"
 API_PORT="${API_PORT:-8788}"  # override for dev ports, e.g. API_PORT=8805
 
 fail=0

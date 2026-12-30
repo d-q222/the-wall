@@ -35,7 +35,7 @@ ORG_ID = "acme"
 ADMIN_PRINCIPAL = "qm-admin"
 CAPABILITY_SECRET = "55fde2eb25cdd3c1a0dac5a1c0fb96e18e1eb7094cbd071f70d6efcb5f4756a3"
 
-STATE_DIR = Path("/Users/dqi26/the-wall/.runtime/qm-state")
+STATE_DIR = Path(__file__).resolve().parent.parent / ".runtime" / "qm-state"
 CORE_URL_FILE = STATE_DIR / "core_url"
 ROOMS_FILE = STATE_DIR / "rooms.json"
 

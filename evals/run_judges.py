@@ -38,7 +38,7 @@ from wall.contract import EvalResult, JudgeRequest
 from wall.judge import JudgeError, judge as run_prompt_judge
 from wall.results import record
 
-DATA_DIR = Path("/Users/dqi26/the-wall/data")
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 SET_FILES = {
     "standard": "judge_eval.jsonl",
     "hard": "judge_eval_hard.jsonl",

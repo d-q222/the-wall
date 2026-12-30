@@ -6,7 +6,7 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-RT="${WALL_RUNTIME:-/Users/dqi26/.superset/projects/The-Wall/.runtime}"
+RT="${WALL_RUNTIME:-$REPO/.runtime}"
 PORT="${GBRAIN_PORT:-3131}"
 # /token is rate-limited per IP (default 50 per 15 min) and every localhost lane shares
 # that bucket; the limit is read only at startup, so raise it for every serve we launch.

@@ -8,7 +8,7 @@ from pathlib import Path
 from wall.contract import EvalResult
 
 # One shared file across worktrees so parallel eval runners write to the same scoreboard.
-RESULTS = Path(os.environ.get("WALL_RESULTS", Path.home() / "the-wall" / "results" / "results.json"))
+RESULTS = Path(os.environ.get("WALL_RESULTS", Path(__file__).resolve().parent.parent / "results" / "results.json"))
 
 
 def record(detector: str, eval_set: str, result: EvalResult) -> None:

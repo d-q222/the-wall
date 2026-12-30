@@ -6,7 +6,7 @@ checkpoint when one exists, else from the base model.
 
     uv run python -m river.retrain --run      # the training job itself (launch() nohups this)
 
-State: /Users/dqi26/the-wall/.runtime/river-retrain/state.json
+State: .runtime/river-retrain/state.json
 """
 
 import argparse
@@ -32,7 +32,7 @@ K3_DATA = Path(os.environ.get("K3_DEID_DATA", RUNTIME / "river-deid" / "train.js
 K3_STATE = Path(os.environ.get("K3_DEID_STATE", RUNTIME / "river-deid" / "state.json"))
 # Blind eval set (docs/BLIND_SET.md): must never be trained on. build_set() refuses any row
 # whose passage overlaps it, including one pasted into an attorney correction.
-BLIND = Path(os.environ.get("WALL_BLIND", "/Users/dqi26/the-wall/data/blind.jsonl"))
+BLIND = Path(os.environ.get("WALL_BLIND", Path(__file__).resolve().parent.parent / "data" / "blind.jsonl"))
 FEEDBACK_UPSAMPLE = 4
 MAX_BASE_ROWS = 200
 REPO = Path(__file__).resolve().parent.parent

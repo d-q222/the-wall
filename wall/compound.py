@@ -22,7 +22,7 @@ from wall.matters import MATTERS_DIR, matters
 from wall.scrub import scrub as scrub_text
 
 CACHE = Path(__file__).resolve().parent.parent / ".runtime" / "demo_cache" / "compound.json"
-ENV_FILE = Path.home() / "the-wall" / ".env"
+ENV_FILE = Path(__file__).resolve().parent.parent / ".env"
 
 # Placeholders wall.scrub.scrub substitutes in place of a fact (see wall/scrub.py).
 _PLACEHOLDER_RE = re.compile(

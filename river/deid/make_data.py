@@ -5,7 +5,7 @@ every other o1-* matter are held out for evals/deid) plus synthetic O-1
 passages about invented people, written by Claude. Labels come from Claude
 reading the firm policy; every label must be an exact substring of its passage
 or it is dropped. Writes messages rows and rendered rows to
-/Users/dqi26/the-wall/.runtime/river-deid/.
+.runtime/river-deid/.
 
     uv run python -m river.deid.make_data --n-synthetic 420
 """
@@ -24,7 +24,7 @@ from wall.river_deid import BASE_MODEL, KINDS, system_prompt, valid_spans
 
 load_dotenv()
 
-OUT_DIR = Path("/Users/dqi26/the-wall/.runtime/river-deid")
+OUT_DIR = Path(__file__).resolve().parent.parent.parent / ".runtime" / "river-deid"
 FIXTURES = Path(__file__).resolve().parents[2] / "fixtures" / "matters"
 TRAIN_MATTERS = ["o1-achterberg", "o1-umeh"]
 MODEL = os.environ.get("WALL_LLM_MODEL", "claude-sonnet-5")

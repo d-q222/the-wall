@@ -1,7 +1,7 @@
 """LoRA SFT for the River de-identifier: river/train.py's loop, pointed at
-/Users/dqi26/the-wall/.runtime/river-deid/ (rendered data in, state.json out).
+.runtime/river-deid/ (rendered data in, state.json out).
 
-    nohup uv run python -m river.deid.train > /Users/dqi26/the-wall/.runtime/river-deid/train.log 2>&1 &
+    nohup uv run python -m river.deid.train > .runtime/river-deid/train.log 2>&1 &
 """
 
 import argparse
@@ -9,7 +9,7 @@ from pathlib import Path
 
 from river import train as judge_train
 
-OUT_DIR = Path("/Users/dqi26/the-wall/.runtime/river-deid")
+OUT_DIR = Path(__file__).resolve().parent.parent.parent / ".runtime" / "river-deid"
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

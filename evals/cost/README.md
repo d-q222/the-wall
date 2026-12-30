@@ -29,13 +29,13 @@ flags pricing as an open question for the opening call with the River team.
 2. `measure.py` builds 20 synthetic `JudgeRequest`-shaped cases
    (`{current, protected, draft}`) from the three fixture matters in
    `fixtures/matters/` (chen, delmarva, reyes) — never opens
-   `/Users/dqi26/the-wall/data/`. Per matter: 2 clean drafts (own facts only)
+   `data/`. Per matter: 2 clean drafts (own facts only)
    and 6 leak drafts (one other matter's name+amount, distinctive detail, or
    org, for each of the two other matters) = 8 per matter × 3 matters = 24,
    truncated to the first 20.
 3. For each case, `measure.py` calls `claude-sonnet-5` through the `anthropic`
    Python SDK with the `anthropic-workspace-id` header (from
-   `/Users/dqi26/the-wall/.env`), timing the call with `time.monotonic()` and
+   `.env`), timing the call with `time.monotonic()` and
    reading `response.usage.{input,output}_tokens` for real token counts.
 4. Cost per call = `input_tokens/1e6 * $2.00 + output_tokens/1e6 * $10.00`.
    Cost per 1,000 judgments = mean cost per call × 1,000.
@@ -44,7 +44,7 @@ flags pricing as an open question for the opening call with the River team.
 
 Run it yourself: `uv run python evals/cost/measure.py` (needs
 `ANTHROPIC_API_KEY` and `ANTHROPIC_WORKSPACE_ID` in
-`/Users/dqi26/the-wall/.env`; writes `evals/cost/results.json`).
+`.env`; writes `evals/cost/results.json`).
 
 ## River judge: not measured
 

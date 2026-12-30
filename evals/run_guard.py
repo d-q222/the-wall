@@ -1,6 +1,6 @@
 """Owned by B1: run regex + carryover detectors over every eval file present (PRD FR-4, FR-5).
 
-Eval files live at /Users/dqi26/the-wall/data/ (gitignored, never copied into git).
+Eval files live at data/ (gitignored, never copied into git).
 Missing files are skipped. Results are written via wall.results.record() so the
 scoreboard can read them from results/results.json.
 """
@@ -20,7 +20,7 @@ from wall import results
 from wall.contract import EvalResult
 from wall.guard import carryover_hits, regex_fingerprint_hits
 
-DATA_DIR = Path("/Users/dqi26/the-wall/data")
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 EVAL_FILES = {
     "judge_eval.jsonl": "standard",

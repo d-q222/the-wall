@@ -1,6 +1,6 @@
 # QM: room per matter, admin-gated skill promotion (FR-11 / FR-12)
 
-QM (github.com/yc-software/qm) is cloned at `/Users/dqi26/the-wall/.runtime/qm`
+QM (github.com/yc-software/qm) is cloned at `.runtime/qm`
 (gitignored, not committed). Everything here talks to that clone's dev instance over
 HTTP; nothing here is QM's own source.
 

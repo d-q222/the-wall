@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 
 const BASE = process.env.WALL_API_URL || 'http://localhost:8788';
-const OUT = '/Users/dqi26/the-wall/.runtime/video/clips';
+const OUT = path.join(__dirname, '../../../.runtime/video/clips');
 const RAW = path.join(OUT, 'raw');
 // Browser storage carried across runs, so pages can replay their cached last live result (demo-safe rule).
 const STATE = path.join(RAW, 'storage.json');

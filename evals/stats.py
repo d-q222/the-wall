@@ -24,7 +24,7 @@ from wall import results
 
 Z_95 = 1.959963984540054  # two-sided 95% normal quantile
 
-CI_PATH = Path(os.environ.get("WALL_CI", Path.home() / "the-wall" / "results" / "ci.json"))
+CI_PATH = Path(os.environ.get("WALL_CI", Path(__file__).resolve().parent.parent / "results" / "ci.json"))
 
 
 def wilson_interval(successes: int, total: int, z: float = Z_95) -> tuple[float, float]:

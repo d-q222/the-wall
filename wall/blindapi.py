@@ -18,7 +18,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from evals.run_guard import parse_flat_row  # noqa: E402
 
-BLIND_PATH = Path("/Users/dqi26/the-wall/data/blind.jsonl")
+BLIND_PATH = REPO_ROOT / "data" / "blind.jsonl"
 
 
 def append(row: dict) -> dict:

@@ -20,11 +20,11 @@ router = APIRouter(prefix="/demo/api/stack")
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".runtime" / "demo_cache" / "sponsors.json"
-RESULTS = Path("/Users/dqi26/the-wall/results/results.json")
-RIVER_JUDGE_STATE = Path("/Users/dqi26/the-wall-wt/b2-river/.runtime/river/state.json")
-RIVER_DEID_STATE = Path("/Users/dqi26/the-wall/.runtime/river-deid/state.json")
-CLIENTS = Path("/Users/dqi26/.superset/projects/The-Wall/.runtime/clients")
-QM_STATUS = Path("/Users/dqi26/the-wall-wt/_status/a4-qm.md")
+RESULTS = ROOT / "results" / "results.json"
+RIVER_JUDGE_STATE = ROOT.parent / "the-wall-wt/b2-river/.runtime/river/state.json"
+RIVER_DEID_STATE = ROOT / ".runtime" / "river-deid" / "state.json"
+CLIENTS = ROOT / ".runtime" / "clients"
+QM_STATUS = ROOT.parent / "the-wall-wt/_status/a4-qm.md"
 
 # Synthetic sample: the draft for one matter repeats another matter's figure.
 SAMPLE = JudgeRequest(

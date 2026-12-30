@@ -1,6 +1,6 @@
 """Scoped GBrain MCP client: one matter, one read-only OAuth client. Stdlib only.
 
-Credentials: /Users/dqi26/.superset/projects/The-Wall/.runtime/clients/<matter>.json
+Credentials: .runtime/clients/<matter>.json
 ({"url", "client_id", "client_secret", "source_id"}). Secrets are never printed.
 """
 import json
@@ -10,11 +10,11 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-CLIENTS_DIR = "/Users/dqi26/.superset/projects/The-Wall/.runtime/clients"
+CLIENTS_DIR = Path(__file__).resolve().parent.parent / ".runtime" / "clients"
 
 # GBrain rate-limits /token (HTTP 429 once many agents connect), so every process on
 # this machine shares one token per matter until shortly before its expiry.
-TOKEN_CACHE = Path.home() / "the-wall" / ".runtime" / "gbrain-tokens"
+TOKEN_CACHE = Path(__file__).resolve().parent.parent / ".runtime" / "gbrain-tokens"
 
 
 def _token(matter: str, token_url: str, body: bytes) -> str:
